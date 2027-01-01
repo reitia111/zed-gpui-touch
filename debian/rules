@@ -1,0 +1,27 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	script/bundle-linux --skip-sentry
+
+override_dh_auto_install:
+	set -eu; \
+	archive="target/release/zed-linux-aarch64.tar.gz"; \
+	test -f "$$archive"; \
+	install -d debian/zed/usr/lib; \
+	tar -xzf "$$archive" -C debian/zed/usr/lib; \
+	appdir="$$(find debian/zed/usr/lib -mindepth 1 -maxdepth 1 -type d -name 'zed*.app' -print -quit)"; \
+	test -n "$$appdir"; \
+	mv "$$appdir" debian/zed/usr/lib/zed; \
+	install -d debian/zed/usr/bin debian/zed/usr/share/applications \
+		debian/zed/usr/share/icons/hicolor/512x512/apps \
+		debian/zed/usr/share/icons/hicolor/1024x1024/apps; \
+	ln -s ../lib/zed/bin/zed debian/zed/usr/bin/zed; \
+	install -m 0644 debian/zed/usr/lib/zed/share/applications/*.desktop \
+		debian/zed/usr/share/applications/; \
+	install -m 0644 debian/zed/usr/lib/zed/share/icons/hicolor/512x512/apps/zed.png \
+		debian/zed/usr/share/icons/hicolor/512x512/apps/; \
+	install -m 0644 debian/zed/usr/lib/zed/share/icons/hicolor/1024x1024/apps/zed.png \
+		debian/zed/usr/share/icons/hicolor/1024x1024/apps/

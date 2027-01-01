@@ -1,0 +1,6 @@
+zed (1.33.0-1) testing; urgency=medium
+
+  [doctorlogix]
+  * (121cd67)  gpui: eliminate scroll-replay stalls on sibling bars, touch-down, and Wayland retries
+
+ -- reitia111 <tiarei.tomio111@gmail.com>  Fri, 1 Jan 2027 21:34:32 +0100

@@ -1,0 +1,40 @@
+Source: zed
+Maintainer: reitia111 <tiarei.tomio111@gmail.com>
+Section: utils
+Priority: optional
+Build-Depends: debhelper-compat (= 13),
+               gcc,
+               g++,
+               libasound2-dev,
+               libfontconfig-dev,
+               libgit2-dev,
+               libglib2.0-dev,
+               libssl-dev,
+               libva-dev,
+               libvulkan1,
+               libwayland-dev,
+               libx11-xcb-dev,
+               libxkbcommon-x11-dev,
+               libzstd-dev,
+               make,
+               cmake,
+               clang,
+               lld,
+               llvm,
+               jq,
+               git,
+               curl,
+               gettext-base,
+               elfutils,
+               libsqlite3-dev,
+               musl-tools,
+               musl-dev,
+               build-essential,
+               pipewire,
+               xdg-desktop-portal
+Standards-Version: 4.5.0.3
+
+Package: zed
+Architecture: arm64
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: Zed is a minimal code editor crafted for speed and collaboration with humans and AI.
