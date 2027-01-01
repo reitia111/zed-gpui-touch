@@ -48,6 +48,13 @@ jobs:
               export PATH="$HOME/.cargo/bin:$PATH"
               cargo --version
               rustc --version
+              wrapper_dir=/usr/lib/releng-tools/wrappers
+              install -d "$wrapper_dir"
+              ln -sf "$HOME/.cargo/bin/cargo" "$wrapper_dir/cargo"
+              ln -sf "$HOME/.cargo/bin/rustc" "$wrapper_dir/rustc"
+              # Check Rust using the same PATH debuild supplies to build commands.
+              PATH="$wrapper_dir:/usr/sbin:/usr/bin:/sbin:/bin:/usr/bin/X11" cargo --version
+              PATH="$wrapper_dir:/usr/sbin:/usr/bin:/sbin:/bin:/usr/bin/X11" rustc --version
               set +e
               cd /buildd/sources
               git config --global --add safe.directory /buildd/sources
