@@ -44,6 +44,12 @@ jobs:
               git config --global --add safe.directory /buildd/sources
               echo "=== BEFORE BUILD ==="
               git describe --tags --always || true
+              package_version=$(dpkg-parsechangelog -S Version)
+              upstream_version=${package_version%%-*}
+              upstream_tag="upstream/${upstream_version//\~/_}"
+              if ! git rev-parse --verify --quiet "refs/tags/${upstream_tag}" >/dev/null; then
+                git tag "${upstream_tag}" HEAD
+              fi
               echo "git tag -l 'feature/*'"
               git rev-parse feature/next/backport-0.18 || true
               echo "=== TOOLCHAIN ==="    
